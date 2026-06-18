@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHOST CORE SINGULARITY - ULTIMATE RESEARCH HUB</title>
+    <style>
+        :root {
+            --ghost-cyan: #00ffff;
+            --ghost-purple: #9d00ff;
+            --ghost-red: #ff003c;
+            --void: #010101;
+            --glass: rgba(5, 5, 5, 0.98);
+        }
+
+        body {
+            margin: 0; background: var(--void); color: #fff;
+            font-family: 'Consolas', monospace;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; overflow-x: hidden;
+        }
+
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.1; }
+
+        .ghost-container {
+            width: 95%; max-width: 1100px; margin: 30px 0;
+            background: var(--glass); border: 1px solid var(--ghost-cyan);
+            border-radius: 40px; padding: 40px; box-shadow: 0 0 150px rgba(0, 255, 255, 0.1);
+            backdrop-filter: blur(40px); position: relative;
+        }
+
+        .ghost-container::after {
+            content: ""; position: absolute; inset: -1px; border-radius: 41px;
+            background: linear-gradient(45deg, var(--ghost-cyan), transparent, var(--ghost-purple));
+            z-index: -1; opacity: 0.5;
+        }
+
+        header { text-align: center; margin-bottom: 40px; }
+        header h1 { 
+            font-size: 4em; margin: 0; letter-spacing: 20px; 
+            background: linear-gradient(to right, var(--ghost-cyan), var(--ghost-purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(0, 255, 255, 0.4);
+        }
+
+        .tabs { display: flex; gap: 10px; margin-bottom: 30px; justify-content: center; flex-wrap: wrap; }
+        .tab { 
+            padding: 12px 20px; background: #000; border: 1px solid #222; 
+            border-radius: 12px; cursor: pointer; transition: 0.3s; font-size: 0.8em;
+            text-transform: uppercase; letter-spacing: 2px; color: #555;
+        }
+        .tab.active { border-color: var(--ghost-cyan); color: var(--ghost-cyan); box-shadow: 0 0 15px rgba(0, 255, 255, 0.2); }
+
+        .section { display: none; animation: ghostFade 0.8s ease; }
+        .section.active { display: block; }
+        @keyframes ghostFade { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+
+        /* KERNEL MODULES */
+        .kernel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+        .kernel-card { background: #000; border: 1px solid #111; border-radius: 20px; padding: 25px; position: relative; overflow: hidden; }
+        .kernel-card::before { content: "INJECTED"; position: absolute; top: 10px; right: 15px; font-size: 0.6em; color: #0f0; border: 1px solid #0f0; padding: 2px 8px; border-radius: 5px; }
+        .file-name { font-size: 1.1em; color: var(--ghost-cyan); margin-bottom: 10px; display: block; }
+        .file-desc { font-size: 0.75em; color: #666; line-height: 1.6; }
+
+        /* GHOST UI */
+        .ui-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .node { background: rgba(255, 255, 255, 0.02); border: 1px solid #111; border-radius: 15px; padding: 20px; text-align: center; }
+        .node-label { font-size: 0.6em; color: var(--ghost-purple); letter-spacing: 2px; display: block; margin-bottom: 10px; }
+        .node-val { font-size: 1.3em; font-weight: bold; color: #fff; }
+
+        .terminal { 
+            background: #000; height: 150px; margin-top: 30px; padding: 20px; 
+            border-radius: 20px; border: 1px solid #111; color: var(--ghost-cyan); 
+            font-size: 0.7em; overflow-y: auto; line-height: 1.5;
+        }
+
+        .ascend-btn { 
+            width: 100%; padding: 30px; margin-top: 30px; 
+            background: transparent; border: 1px solid var(--ghost-cyan); 
+            color: var(--ghost-cyan); font-size: 1.8em; font-weight: 900; 
+            letter-spacing: 25px; cursor: pointer; transition: 0.5s; border-radius: 20px;
+        }
+        .ascend-btn:hover { background: var(--ghost-cyan); color: #000; box-shadow: 0 0 80px var(--ghost-cyan); }
+
+        .device-badge { position: absolute; top: 20px; right: 40px; font-size: 0.6em; color: var(--ghost-purple); border: 1px solid var(--ghost-purple); padding: 5px 15px; border-radius: 10px; }
+
+        @media (max-width: 750px) { .kernel-grid, .ui-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="ghost-container">
+    <div class="device-badge">SAMSUNG A17 6G | 587 DPI | GHOST_STATE: ACTIVE</div>
+    
+    <header>
+        <h1>SINGULARITY</h1>
+        <div style="font-size: 0.8em; color: #333; letter-spacing: 12px;">GHOST DRIVER RESEARCH HUB v25.0</div>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active" onclick="show('kernel')">KERNEL CORE</div>
+        <div class="tab" onclick="show('ui')">GHOST UI</div>
+        <div class="tab" onclick="show('research')">LIFECYCLE</div>
+        <div class="tab" onclick="show('logic')">TECH LOGIC</div>
+    </div>
+
+    <!-- TAB 1: KERNEL CORE -->
+    <div id="kernel" class="section active">
+        <div class="kernel-grid">
+            <div class="kernel-card">
+                <span class="file-name">KRNL_X_QUANTUM_BYPASS.sys</span>
+                <p class="file-desc"><b>Type:</b> Windows Kernel Driver (Ring 0)<br><b>Function:</b> Direct Kernel Object Manipulation (DKOM). Bypasses signature enforcement and cloaks memory addresses.</p>
+            </div>
+            <div class="kernel-card">
+                <span class="file-name">lib_omega_kernel.so</span>
+                <p class="file-desc"><b>Type:</b> Android/Samsung Shared Object<br><b>Function:</b> Root-level kernel injection. Overrides touch response buffers and intercepts GPU frame data for ghost overlays.</p>
+            </div>
+        </div>
+        <div class="terminal" id="log">
+            [GHOST] INITIALIZING SINGULARITY HUB...<br>
+            [DRIVER] KRNL_X_QUANTUM_BYPASS.sys: INJECTED.<br>
+            [KERNEL] lib_omega_kernel.so: SYNCED.<br>
+            [READY] GHOST STATE STANDBY.
+        </div>
+        <button class="ascend-btn" id="mainBtn">ASCEND GHOST</button>
+    </div>
+
+    <!-- TAB 2: GHOST UI -->
+    <div id="ui" class="section">
+        <div class="ui-grid">
+            <div class="node"><span class="node-label">QUANTUM LOCK</span><div class="node-val">100%</div></div>
+            <div class="node"><span class="node-label">NEURAL TRACK</span><div class="node-val">MAX</div></div>
+            <div class="node"><span class="node-label">ZERO RECOIL</span><div class="node-val">100%</div></div>
+            <div class="node"><span class="node-label">GHOST MODE</span><div class="node-val">ACTIVE</div></div>
+        </div>
+    </div>
+
+    <!-- TAB 3: LIFECYCLE -->
+    <div id="research" class="section">
+        <div style="background:#000; padding:30px; border-radius:20px; border:1px solid #111; line-height:1.8; color:#888;">
+            <h2 style="color:var(--ghost-cyan)">The Ghost Driver Lifecycle</h2>
+            <p><b style="color:#fff">Phase 1: Entry</b> - Using Vulnerable Signed Drivers (VSD) to bypass kernel protection.<br>
+            <b style="color:#fff">Phase 2: Cloaking</b> - Hiding in "Slack Space" RAM. Zero visibility in Task Manager.<br>
+            <b style="color:#fff">Phase 3: Hooking</b> - Intercepting CPU interrupts for 0.0001ms aim latency.<br>
+            <b style="color:#fff">Phase 4: Destruction</b> - Secure wipe on exit. Zero trace left on Samsung A17.</p>
+        </div>
+    </div>
+
+    <!-- TAB 4: TECH LOGIC -->
+    <div id="logic" class="section">
+        <div style="background:#050505; padding:25px; border-radius:20px; border:1px solid #111; color:#0f0; font-size:0.8em; overflow-x:auto;">
+<pre>
+// GHOST DRIVER KERNEL LOGIC (C++)
+void GhostCore::Inject() {
+    auto vsd = LoadSignedDriver("legit_driver.sys");
+    vsd.Exploit(VULN_ID_774);
+    Kernel::MapMemory(lib_omega_kernel_buffer);
+    Kernel::HideProcess(GetCurrentPid());
+    Log("GHOST STATE ACHIEVED.");
+}
+</pre>
+        </div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const stars = Array(200).fill().map(() => ({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, s: Math.random()*2 }));
+    function draw() {
+        ctx.fillStyle = '#000'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = '#0ff';
+        stars.forEach(s => {
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, Math.PI*2); ctx.fill();
+            s.y += s.s * 0.5; if(s.y > canvas.height) s.y = 0;
+        });
+        requestAnimationFrame(draw);
+    }
+    draw();
+
+    function show(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    const btn = document.getElementById('mainBtn');
+    const logBox = document.getElementById('log');
+    let active = false;
+    btn.onclick = () => {
+        active = !active;
+        if(active) {
+            logBox.innerHTML += "<br>[GHOST] INITIATING GHOST ASCENSION...";
+            setTimeout(() => {
+                logBox.innerHTML += "<br>[SUCCESS] GHOST STATE: 100% CLOAKED.";
+                btn.innerText = "DESCEND GHOST"; btn.style.borderColor = "#9d00ff"; btn.style.color = "#9d00ff";
+            }, 1000);
+        } else {
+            logBox.innerHTML += "<br>[GHOST] SECURE WIPE INITIATED...";
+            btn.innerText = "ASCEND GHOST"; btn.style.borderColor = "#00ffff"; btn.style.color = "#00ffff";
+        }
+        logBox.scrollTop = logBox.scrollHeight;
+    };
+</script>
+
+</body>
+</html>
